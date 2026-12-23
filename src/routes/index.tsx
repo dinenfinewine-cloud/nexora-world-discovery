@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute, Link, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, BookOpen, Gamepad2, Image as ImageIcon, Leaf, PlayCircle, Search, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdSlot } from "@/components/site/AdSlot";
 import { ArticleCard, GameCard, SectionHeading, VideoCard } from "@/components/site/Cards";
+import { RouteError, RouteNotFound } from "@/components/site/RouteFallbacks";
 import { VideoDialog } from "@/components/site/VideoDialog";
 import { articlesQuery, formatDate, gamesQuery, photosQuery, videosQuery, type Video } from "@/lib/content";
 import { seo, TAGLINE } from "@/lib/seo";
@@ -25,12 +26,8 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(videosQuery),
       context.queryClient.ensureQueryData(photosQuery),
     ]),
-  errorComponent: ({ error }: ErrorComponentProps) => (
-    <p className="mx-auto max-w-xl p-10 text-center text-muted-foreground">
-      The home page could not load: {error.message}
-    </p>
-  ),
-  notFoundComponent: () => <p className="p-10 text-center">Page not found.</p>,
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
   component: Index,
 });
 

@@ -25,7 +25,6 @@ const GROUPS = [
       { to: "/contact", label: "Contact" },
       { to: "/partners", label: "Partners & sponsors" },
       { to: "/search", label: "Search" },
-      { to: "/auth", label: "Sign in" },
     ],
   },
   {

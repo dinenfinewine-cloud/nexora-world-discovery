@@ -1,10 +1,9 @@
 # NEXORA roadmap
-- [ ] Database, storage, sign-in setup
-- [ ] Design system, layout, theme toggle
-- [ ] Home, Games (built-in playable games), Learning, Quiz, Nature, Videos, Gallery, Search
-- [ ] Account: sign up, login, reset password, profile
-- [ ] Admin dashboard: games, articles, videos, photos, ads, revenue, users, messages, settings
-- [ ] Earning: AdSense support, ad slots, affiliate/sponsored page, real tracking only
-- [ ] About, Contact, legal pages, footer
-- [ ] SEO: head tags, robots, sitemap (needs public address)
-- [ ] Owner admin email (waiting on Deepak's answer)
+- [x] Database, storage, sign-in providers set up
+- [x] Design, menu, footer, theme toggle, cookie choices
+- [x] Home, Games (5 playable), Learning, Quiz, Nature, Videos, Gallery, Search
+- [x] Partners, About, Contact form, legal pages, ad spaces
+- [ ] Account pages: sign up, login, password reset, profile (not built yet)
+- [ ] Admin dashboard: games, articles, videos, photos, ads, revenue, users, messages, settings (not built yet)
+- [ ] Sitemap (needs the public address after publishing)
+- [ ] Check every page in the browser and test the contact form end to end
