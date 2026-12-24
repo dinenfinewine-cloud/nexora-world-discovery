@@ -10,6 +10,8 @@ const BUILTIN: Record<string, LazyExoticComponent<ComponentType>> = {
   memory: lazy(() => import("./Memory")),
   racer: lazy(() => import("./Racer")),
   shooter: lazy(() => import("./Shooter")),
+  tictactoe: lazy(() => import("./TicTacToe")),
+  rps: lazy(() => import("./RockPaperScissors")),
 };
 
 export const BUILTIN_KEYS = Object.keys(BUILTIN);

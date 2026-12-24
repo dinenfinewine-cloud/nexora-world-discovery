@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Car, Gamepad2, Play, Puzzle, Rocket, Zap } from "lucide-react";
+import { Play } from "lucide-react";
+import { GameThumb } from "@/components/games/GameThumb";
 import { Badge } from "@/components/ui/badge";
 import { formatDate, label, type ArticleSummary, type Game, type Video } from "@/lib/content";
 
@@ -33,29 +34,23 @@ export function EmptyState({ children }: { children: ReactNode }) {
   return <p className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">{children}</p>;
 }
 
-const GAME_ICONS: Record<string, typeof Gamepad2> = { action: Rocket, racing: Car, puzzle: Puzzle, arcade: Zap };
-
 export function GameCard({ game }: { game: Game }) {
-  const Icon = GAME_ICONS[game.category] ?? Gamepad2;
   return (
     <Link
       to="/games/$slug"
       params={{ slug: game.slug }}
       className="hover-lift group flex flex-col overflow-hidden rounded-xl border bg-card"
     >
-      <div className="bg-brand-gradient relative flex aspect-video items-center justify-center overflow-hidden">
-        {game.thumbnail_url ? (
-          <img src={game.thumbnail_url} alt="" loading="lazy" className="size-full object-cover" />
-        ) : (
-          <Icon className="size-14 text-primary-foreground/90 transition-transform duration-300 group-hover:scale-110" />
-        )}
-      </div>
+      <GameThumb game={game} />
       <div className="flex min-w-0 flex-1 flex-col p-4">
         <Badge variant="secondary" className="self-start">
           {label(game.category)}
         </Badge>
         <h3 className="mt-2 truncate text-lg font-semibold">{game.title}</h3>
-        <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{game.description}</p>
+        <p className="mt-1 mb-4 line-clamp-2 text-sm text-muted-foreground">{game.description}</p>
+        <span className="bg-brand-gradient mt-auto inline-flex items-center justify-center gap-2 self-start rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground">
+          <Play className="size-4 fill-current" /> Play Now
+        </span>
       </div>
     </Link>
   );
