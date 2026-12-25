@@ -103,7 +103,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [{ children: consentDefaultsScript }, { children: themeScript }],
+    scripts: [
+  { children: consentDefaultsScript },
+  { children: themeScript },
+  {
+    src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4069349461383172",
+    async: true,
+    crossOrigin: "anonymous",
+  },
+],
     links: [
       {
         rel: "stylesheet",
