@@ -95,6 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "NEXORA is a gaming, learning and nature platform: play online games, read articles, watch videos and explore photos.",
       },
       { name: "author", content: "Deepak" },
+      { name: "google-adsense-account", content: "ca-pub-4069349461383172" },
       { property: "og:title", content: "NEXORA — Explore More. Learn More. Play More." },
       {
         property: "og:description",
