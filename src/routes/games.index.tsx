@@ -122,7 +122,18 @@ function GamesPage() {
             ))}
           </div>
         )}
-        <div className="mt-10">
+               <div className="mt-8 rounded-2xl border bg-card p-6">
+          <h2 className="text-2xl font-bold">🔥 Free Fire Guide</h2>
+          <p className="mt-2 text-muted-foreground">
+            Learn about Free Fire characters, maps, weapons and beginner tips.
+          </p>
+          <Link
+            to="/games/free-fire"
+            className="mt-4 inline-block rounded-full bg-primary px-5 py-3 text-primary-foreground"
+          >
+            Explore Free Fire
+          </Link>
+        </div> <div className="mt-10">
           <AdSlot placement="games" />
         </div>
       </div>
